@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<title>ATELIER — زمان</title>
+<style>
+:root{--bg:#101114;--surface:#191b20;--surface2:#20232a;--text:#f2eee6;--muted:#92939a;--line:#30323a;--gold:#c9a96e;--gold2:#e1c894;--shadow:0 24px 80px #0008}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#34302a 0,transparent 42%),var(--bg);color:var(--text);font-family:"Vazirmatn",Tahoma,Arial,sans-serif;transition:.35s}
+body[data-theme="ivory"]{--bg:#e9e4da;--surface:#f7f3eb;--surface2:#eee8dd;--text:#25231f;--muted:#817b70;--line:#d8d0c3;--gold:#9c7945;--gold2:#b38d55;--shadow:0 24px 70px #655b4a24;background:radial-gradient(ellipse at 50% -15%,#fff 0,transparent 48%),var(--bg)}
+body[data-theme="ocean"]{--bg:#101d29;--surface:#172938;--surface2:#203747;--text:#edf5f7;--muted:#91a7b3;--line:#2c4655;--gold:#8bb9c5;--gold2:#b5dce2;background:radial-gradient(ellipse at 50% -15%,#29495a 0,transparent 48%),var(--bg)}
+body[data-theme="wine"]{--bg:#211519;--surface:#2c1c22;--surface2:#38242b;--text:#f6ecec;--muted:#b59da2;--line:#50343d;--gold:#d29a83;--gold2:#e8b8a4;background:radial-gradient(ellipse at 50% -15%,#56313b 0,transparent 48%),var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer}
+.page{max-width:1120px;margin:auto;padding:30px 28px 44px}
+nav{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:4px 0 22px}
+.logo{font:700 19px Georgia,serif;letter-spacing:5px;color:var(--gold2);direction:ltr}
+.navright{display:flex;align-items:center;gap:18px;color:var(--muted);font-size:12px}
+.live{display:flex;align-items:center;gap:8px}.dot{width:7px;height:7px;background:#8fc49a;border-radius:50%;box-shadow:0 0 12px #8fc49a}
+.hero{text-align:center;padding:46px 0 25px}
+.eyebrow{font-size:10px;letter-spacing:4px;color:var(--gold);direction:ltr}
+h1{font:400 clamp(27px,4vw,40px) "Vazirmatn",sans-serif;letter-spacing:0;margin:13px 0 10px}
+.subtitle{font-size:12px;color:var(--muted);line-height:2}
+.stage{position:relative;max-width:850px;margin:0 auto;background:linear-gradient(145deg,var(--surface),var(--surface2));border:1px solid var(--line);border-radius:24px;padding:34px 24px 28px;box-shadow:var(--shadow);overflow:hidden}
+.stage:before{content:"";position:absolute;inset:0 auto auto 50%;width:420px;height:180px;transform:translateX(-50%);background:radial-gradient(ellipse,#c9a96e12,transparent 70%);pointer-events:none}
+.stage-top{position:relative;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}
+.model-name{color:var(--gold2);letter-spacing:2px;direction:ltr;font:12px Georgia,serif}
+.clockarea{min-height:310px;display:flex;align-items:center;justify-content:center;padding:22px 0;position:relative}
+.digital{text-align:center;direction:ltr;font:300 clamp(55px,10vw,94px) "Arial",sans-serif;letter-spacing:3px;font-variant-numeric:tabular-nums;color:var(--text);text-shadow:0 0 35px #c9a96e18}
+.digital .secs{font-size:.34em;color:var(--gold);vertical-align:top;margin:13px 0 0 7px;display:inline-block}
+.digital .ampm{font:12px Arial;color:var(--muted);letter-spacing:2px;margin-left:12px}
+.digital.small{font-size:clamp(42px,8vw,68px);letter-spacing:1px}
+.digital.led{font-family:"Courier New",monospace;color:var(--gold2);text-shadow:0 0 18px #c9a96e66;letter-spacing:5px}
+.analog{width:270px;height:270px;border-radius:50%;position:relative;border:1px solid var(--gold);background:radial-gradient(circle,var(--surface) 58%,var(--surface2) 59%,var(--surface) 63%);box-shadow:0 0 0 7px #c9a96e0c,0 0 0 8px var(--line),inset 0 0 30px #0003}
+.analog .numeral{position:absolute;inset:0;text-align:center;font:17px Georgia,serif;color:var(--text);padding-top:15px}
+.analog .numeral span{display:inline-block}
+.analog .hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;border-radius:10px;transform:translateX(-50%) rotate(0deg)}
+.analog .hour{height:26%;width:5px;background:var(--text)}
+.analog .minute{height:36%;width:3px;background:var(--text)}
+.analog .second{height:40%;width:1px;background:var(--gold)}
+.analog .hub{position:absolute;left:50%;top:50%;width:9px;height:9px;border-radius:50%;background:var(--gold);transform:translate(-50%,-50%)}
+.analog .ring{position:absolute;inset:13px;border:1px solid var(--line);border-radius:50%}
+.analog.roman .numeral{font-size:14px;color:var(--gold2)}
+.analog.minimal{border:0;box-shadow:none;background:var(--surface)}
+.analog.minimal .ring{inset:0;border-color:var(--line)}
+.analog.minimal .numeral{font-size:0}
+.analog.minimal .numeral:after{content:"";position:absolute;left:50%;top:5px;width:2px;height:8px;background:var(--muted);transform-origin:50% 130px}
+.meta{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+.meta strong{font-weight:500;color:var(--text);margin-right:5px}
+.divider{height:1px;background:var(--line);margin:25px 0 20px}
+.controls{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.pill{background:transparent;border:1px solid var(--line);border-radius:999px;padding:10px 17px;font-size:12px;transition:.2s}
+.pill:hover,.pill.active{border-color:var(--gold);color:var(--gold2);background:#c9a96e12}
+.pill.primary{background:var(--gold);color:#171717;border-color:var(--gold);font-weight:700}
+.lower{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:19px 20px}
+.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.paneltitle{font-size:12px;font-weight:600}.hint{font-size:10px;color:var(--muted)}
+.models{display:flex;gap:9px}
+.model{flex:1;min-width:0;background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:12px 7px;text-align:center;font-size:11px}
+.model .glyph{display:block;color:var(--gold);font-size:22px;margin-bottom:7px}
+.model.active{border-color:var(--gold);background:#c9a96e12}
+.swatches{display:flex;gap:11px;align-items:center;justify-content:flex-start;padding:5px 0}
+.swatch{width:27px;height:27px;border-radius:50%;border:2px solid var(--surface);outline:1px solid var(--line);padding:0}
+.swatch.active{outline:2px solid var(--gold)}
+.swatch[data-theme="dark"]{background:#17191e}.swatch[data-theme="ivory"]{background:#e9e4da}.swatch[data-theme="ocean"]{background:#203747}.swatch[data-theme="wine"]{background:#38242b}
+footer{text-align:center;color:var(--muted);font:10px Georgia,serif;letter-spacing:3px;direction:ltr;margin-top:25px}
+@media(max-width:650px){.page{padding:20px 15px 30px}.hero{padding:34px 0 20px}.stage{padding:23px 15px}.clockarea{min-height:270px}.analog{width:230px;height:230px}.lower{grid-template-columns:1fr}.navright .live span:last-child{display:none}.stage-top{font-size:10px}}
+</style>
+</head>
+<body data-theme="dark">
+<div class="page">
+<nav><div class="logo">ATELIER<span style="color:var(--text)">.</span></div><div class="navright"><div class="live"><i class="dot"></i><span>زمان محلی شما</span></div><span id="timezone">LOCAL TIME</span></div></nav>
+<header class="hero"><div class="eyebrow">THE ART OF TIME</div><h1>زمان، به سبک شما</h1><div class="subtitle">یک لحظه مکث کنید؛ زمان را همان‌طور که دوست دارید ببینید.</div></header>
+<section class="stage">
+ <div class="stage-top"><span id="date">—</span><span class="model-name" id="modelName">CLASSIC DIGITAL</span></div>
+ <div class="clockarea">
+  <div class="digital" id="digital"><span id="time">00:00</span><span class="secs" id="seconds">00</span><span class="ampm" id="ampm">24H</span></div>
+  <div class="analog" id="analog" style="display:none"><div class="ring"></div><div class="numeral" style="transform:rotate(0deg)">12</div><div class="numeral" style="transform:rotate(30deg)">1</div><div class="numeral" style="transform:rotate(60deg)">2</div><div class="numeral" style="transform:rotate(90deg)">3</div><div class="numeral" style="transform:rotate(120deg)">4</div><div class="numeral" style="transform:rotate(150deg)">5</div><div class="numeral" style="transform:rotate(180deg)">6</div><div class="numeral" style="transform:rotate(210deg)">7</div><div class="numeral" style="transform:rotate(240deg)">8</div><div class="numeral" style="transform:rotate(270deg)">9</div><div class="numeral" style="transform:rotate(300deg)">10</div><div class="numeral" style="transform:rotate(330deg)">11</div><div class="hand hour" id="hour"></div><div class="hand minute" id="minute"></div><div class="hand second" id="second"></div><div class="hub"></div></div>
+ </div>
+ <div class="meta"><span>روز <strong id="weekday">—</strong></span><span>تاریخ <strong id="dateShort">—</strong></span><span>منطقه زمانی <strong id="tzShort">—</strong></span></div>
+ <div class="divider"></div>
+ <div class="controls"><button class="pill active" id="format24">۲۴ ساعته</button><button class="pill" id="format12">۱۲ ساعته</button><button class="pill" id="toggleSeconds">ثانیه‌شمار روشن</button><button class="pill primary" id="fullscreen">تمام‌صفحه ↗</button></div>
+</section>
+<div class="lower">
+ <section class="panel"><div class="panelhead"><span class="paneltitle">مدل نمایش ساعت</span><span class="hint">انتخاب کنید</span></div><div class="models">
+  <button class="model active" data-model="digital"><span class="glyph">◷</span>دیجیتال</button>
+  <button class="model" data-model="analog"><span class="glyph">◉</span>کلاسیک</button>
+  <button class="model" data-model="roman"><span class="glyph">Ⅻ</span>اعداد رومی</button>
+  <button class="model" data-model="minimal"><span class="glyph">◎</span>مینیمال</button>
+ </div></section>
+ <section class="panel"><div class="panelhead"><span class="paneltitle">فضای رنگی</span><span class="hint">تم دلخواه</span></div><div class="swatches">
+  <button class="swatch active" data-theme="dark" aria-label="مشکی"></button><button class="swatch" data-theme="ivory" aria-label="روشن"></button><button class="swatch" data-theme="ocean" aria-label="آبی"></button><button class="swatch" data-theme="wine" aria-label="زرشکی"></button>
+ </div><div class="hint" style="margin-top:10px">رنگ‌ها را تغییر دهید و حال‌وهوای صفحه را عوض کنید.</div></section>
+</div>
+<footer>TIME IS YOURS · EST. 2026</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);let model='digital',secondsOn=true,is24=true;
+function tick(){
+ const d=new Date(),h=d.getHours(),m=d.getMinutes(),s=d.getSeconds();
+ let hh=is24?h:(h%12||12);
+ $('time').textContent=String(hh).padStart(2,'0')+':'+String(m).padStart(2,'0');
+ $('seconds').textContent=String(s).padStart(2,'0');$('seconds').style.display=secondsOn?'inline-block':'none';
+ $('ampm').textContent=is24?'24H':(h>=12?'PM':'AM');
+ $('date').textContent=new Intl.DateTimeFormat('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(d);
+ $('weekday').textContent=new Intl.DateTimeFormat('fa-IR',{weekday:'long'}).format(d);
+ $('dateShort').textContent=new Intl.DateTimeFormat('fa-IR',{year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+ const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;$('timezone').textContent=tz.toUpperCase();$('tzShort').textContent=tz.split('/').pop().replaceAll('_',' ');
+ $('hour').style.transform=`translateX(-50%) rotate(${(h%12)*30+m*.5}deg)`;$('minute').style.transform=`translateX(-50%) rotate(${m*6+s*.1}deg)`;$('second').style.transform=`translateX(-50%) rotate(${s*6}deg)`;
+}
+function setModel(v){
+ model=v;$('digital').style.display=v==='digital'?'block':'none';$('analog').style.display=v==='digital'?'none':'block';
+ $('analog').className='analog'+(v==='roman'?' roman':v==='minimal'?' minimal':'');
+ $('analog').querySelectorAll('.numeral').forEach((el,i)=>{if(v==='roman'){el.textContent=['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'][i]}else{el.textContent=v==='minimal'?'':['12','1','2','3','4','5','6','7','8','9','10','11'][i]}});
+ $('modelName').textContent=({digital:'CLASSIC DIGITAL',analog:'CLASSIC ANALOG',roman:'ROMAN EDITION',minimal:'MINIMAL EDITION'})[v];
+ document.querySelectorAll('.model').forEach(b=>b.classList.toggle('active',b.dataset.model===v));
+}
+document.querySelectorAll('.model').forEach(b=>b.onclick=()=>setModel(b.dataset.model));
+document.querySelectorAll('.swatch').forEach(b=>b.onclick=()=>{document.body.dataset.theme=b.dataset.theme;document.querySelectorAll('.swatch').forEach(x=>x.classList.toggle('active',x===b))});
+$('toggleSeconds').onclick=()=>{secondsOn=!secondsOn;$('toggleSeconds').textContent=secondsOn?'ثانیه‌شمار روشن':'ثانیه‌شمار خاموش';$('toggleSeconds').classList.toggle('active',secondsOn);tick()};
+$('format24').onclick=()=>{is24=true;$('format24').classList.add('active');$('format12').classList.remove('active');tick()};
+$('format12').onclick=()=>{is24=false;$('format12').classList.add('active');$('format24').classList.remove('active');tick()};
+$('fullscreen').onclick=async()=>{if(!document.fullscreenElement)await document.documentElement.requestFullscreen?.();else await document.exitFullscreen?.()};
+tick();setInterval(tick,200);
+</script>
+</body></html>
